@@ -1,6 +1,6 @@
 {
   "name": "beehive",
-  "version": "1.0.409",
+  "version": "1.10.0",
   "description": "X Spark video conferencing platform",
   "main": "electron/main.cjs",
   "desktopName": "beehive.desktop",

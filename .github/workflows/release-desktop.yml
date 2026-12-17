@@ -61,7 +61,10 @@ jobs:
 
   build-mac:
     needs: version
-    runs-on: macos-latest
+    # Intel runner: the macos-latest (Apple Silicon) pool was cancelled twice
+    # for capacity on 2026-12-17. The build is --universal, so the host's
+    # architecture doesn't change the installer users get.
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
 

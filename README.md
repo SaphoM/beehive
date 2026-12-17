@@ -575,10 +575,10 @@ npm run checksums:linux      # → release/SHA256SUMS-linux.txt (SHA-256 of each
 
 **App versioning — Semantic Versioning (MAJOR.MINOR.PATCH):** the version shown in the app (bottom-right corner, next to "Built by X Spark" — see `BuiltByFooter.tsx`) and baked into every packaged build is `package.json`'s `"version"`, set by hand:
 - **MAJOR** (`2.0.0`): breaking changes, e.g. a database overhaul, a redesigned UI/UX flow, or an API change that breaks older installed apps.
-- **MINOR** (`1.1.0`): new backward-compatible features (`feature/*` branches).
-- **PATCH** (`1.0.410`): backward-compatible bug fixes and urgent patches (`fix/*`, `hotfix/*` branches).
+- **MINOR** (`1.11.0`): new backward-compatible features (`feature/*` branches).
+- **PATCH** (`1.10.1`): backward-compatible bug fixes and urgent patches (`fix/*`, `hotfix/*` branches).
 - **How to bump**: edit `"version"` in `package.json` and the two matching `"version"` fields for `beehive` at the top of `package-lock.json`, in the same pull request as the change. Tags (`v<version>`) are created at release time.
-- **Only ever go up**: installed desktop apps update through electron-updater, which compares versions as semver. The scheme started at `1.0.409`; versions up to `1.0.408` were the old automatic commit count. Going back to `0.x.x` would stop installed apps from updating.
+- **Only ever go up**: installed desktop apps update through electron-updater, which compares versions as semver. Releases before this scheme were numbered `1.0.<commit count>`; each one has a SemVer tag on the same commit (`v1.0.407` is also `v1.9.0`), and [docs/version-mapping.md](docs/version-mapping.md) lists them all. The first release under the new scheme is `1.10.0`. Going back to `0.x.x` would stop installed apps from updating.
 - **Computed by `scripts/appVersion.mjs`**: `getAppVersion()` reads `package.json` (a committed file, so Render's shallow clone reports the same number as every other build). `getAppSha()` runs `git rev-parse --short HEAD` live for the exact commit.
 - **For the web app**: `vite.config.ts` injects both via `define: { 'import.meta.env.VITE_APP_VERSION': ..., 'import.meta.env.VITE_APP_SHA': ... }`. `BuiltByFooter.tsx` renders the version in dim grey beside the brand credit.
 - **For the desktop app**: the `electron:build:*` scripts pass `-c.extraMetadata.version=$(node scripts/appVersion.mjs)` to `electron-builder`.

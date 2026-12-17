@@ -123,8 +123,8 @@ export function openInDesktopApp(session: Session | null): void {
 // both x86_64 and arm64. See package.json's `build.linux`.
 //
 // Stable, version-less asset names on GitHub's `latest` release alias — the
-// app version is now git-derived and changes every build (see
-// scripts/appVersion.mjs), so the OLD version-in-filename URLs
+// app version changes with every release (see scripts/appVersion.mjs),
+// so the OLD version-in-filename URLs
 // (BeeHive-1.0.0-arm64.dmg on a v1.0.0 tag) would break on every bump. These
 // URLs never change: `releases/latest/download/<stable-name>` always resolves
 // to the newest published release's matching asset, and the build now emits

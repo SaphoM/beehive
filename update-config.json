@@ -1,0 +1,120 @@
+{
+  "version": "1.10.0",
+  "releaseDate": "2026-12-17T14:31:38.662Z",
+  "critical": false,
+  "minimumVersion": "1.0.200",
+  "notes": [
+    "1.10.0 — Linux desktop app (AppImage + .deb + .rpm for x86_64 and arm64)",
+    "Fixed the Microphone error that could appear mid-meeting",
+    "Screen sharing no longer restarts BeeHive during a meeting",
+    "Fullscreen and copy invite link work again in the desktop app",
+    "Fixed a false No camera found message on Linux"
+  ],
+  "mac": {
+    "url": "https://github.com/SaphoM/beehive/releases/download/v1.10.0/BeeHive-universal.zip",
+    "sha512": "r181L7qh6pbCuABoYZt1vizxxRtW5UaSL+H931y/Fd/dgerRjFHmzWFhxNc6X6AXSgIpJv73nr042VMeN3IgVw==",
+    "size": 242973615,
+    "dmgUrl": "https://github.com/SaphoM/beehive/releases/download/v1.10.0/BeeHive-universal.dmg",
+    "dmgSha512": "6gvmuSr3KUtm1C4viKxB9jim023dkNWglRy1YS2S/vuCGLtnZIxye7QHDME6nsdtGFwsZ/2GwnEctTRrdmgWiQ==",
+    "dmgSize": 251321754
+  },
+  "win": {
+    "url": "https://github.com/SaphoM/beehive/releases/download/v1.10.0/BeeHive-Setup.exe",
+    "sha512": "RyclGlPiQBhuiGnf6qoXLzscvHBvgAbCNe5AP99v8zN4iHEvhC5eX30plHFUvhpOpf5Xo2ZWy9ESgUmyffb0vQ==",
+    "size": 257979573,
+    "x64Url": "https://github.com/SaphoM/beehive/releases/download/v1.10.0/BeeHive-Setup-x64.exe",
+    "x64Sha512": "sE9fuDgS0Ev/DwiklVDxs6+nLDh0ki7uIroXdhm7cxPKMJ9KY1zldxeHMcCKPVHpnq79L9gY5Hh37N50GlcLpQ==",
+    "x64Size": 131680348,
+    "arm64Url": "https://github.com/SaphoM/beehive/releases/download/v1.10.0/BeeHive-Setup-arm64.exe",
+    "arm64Sha512": "Gk6kzVUG3+Sc807ROBB8L5gAkoz1g4mXlOiG7mTv+EnGN7uubBwbWS+Wi8RETTACDlsClTqAMv6IHf88psHruQ==",
+    "arm64Size": 126850523
+  },
+  "linux": {
+    "version": "1.10.0",
+    "releaseDate": "2026-12-17T14:28:28.121Z",
+    "url": "https://github.com/SaphoM/beehive/releases/download/v1.10.0/BeeHive-x86_64.AppImage",
+    "sha512": "FoK4WcK72PizfFX74F+68KWgC106ayOgTv4ghEIeyQOaWW100ZeBu9+LAjqTlsOnsAfDBvDvft6kbzP97KLnSg==",
+    "size": 158029805,
+    "debUrl": "https://github.com/SaphoM/beehive/releases/download/v1.10.0/BeeHive-amd64.deb",
+    "debSha512": "IfZsg4OnkwJFKPQr2YKRqZ5naMT8wm59z0sjcDm/xSkpXJaWLzxoI3CbU637MEcP2pT3XHtG9+qNDQW3m5h8yQ==",
+    "debSize": 121276792,
+    "rpmUrl": "https://github.com/SaphoM/beehive/releases/download/v1.10.0/BeeHive-x86_64.rpm",
+    "rpmSha512": "cf8AmRvl+BkzVhNpsrw4SEuJirchfTrs9hNLIXd81BcT9CFy0htC0k/OYJ0iQAdOwMgwDNAZ8E26v9LiMXT6iA==",
+    "rpmSize": 98926707,
+    "arm64Url": "https://github.com/SaphoM/beehive/releases/download/v1.10.0/BeeHive-arm64.AppImage",
+    "arm64Sha512": "FvZQJYFS0XAPtpo9uX7cV1zFpuVooZ9/THgCmiJkAIUlPUxxOQ60ST2Q11kMvnRSly7Hcj2o0OUjA/Uto2EpMw==",
+    "arm64Size": 159433287,
+    "arm64DebUrl": "https://github.com/SaphoM/beehive/releases/download/v1.10.0/BeeHive-arm64.deb",
+    "arm64DebSha512": "YqURU815kGHxSqBFXSkRYqg3HJVild7zNAiCfykkGWlYR35I35I1s66lE8TpbkT9qwCAfbLrQ343RCgAZv+dmg==",
+    "arm64DebSize": 116463140,
+    "arm64RpmUrl": "https://github.com/SaphoM/beehive/releases/download/v1.10.0/BeeHive-aarch64.rpm",
+    "arm64RpmSha512": "pWIwBZLOXko3ZgSj2LMBrVOuHo0r7dL5bPH2eCT6yrCVWc5BiazSK+GCsMw8aWOL3VkjjVGkTxnitpNOqsf3pw==",
+    "arm64RpmSize": 94299855
+  },
+  "downloads": [
+    {
+      "os": "mac",
+      "arch": "universal",
+      "format": "dmg",
+      "file": "BeeHive-universal.dmg",
+      "url": "https://github.com/SaphoM/beehive/releases/download/v1.10.0/BeeHive-universal.dmg",
+      "size": 251321754
+    },
+    {
+      "os": "windows",
+      "arch": "universal",
+      "format": "exe",
+      "file": "BeeHive-Setup.exe",
+      "url": "https://github.com/SaphoM/beehive/releases/download/v1.10.0/BeeHive-Setup.exe",
+      "size": 257979573
+    },
+    {
+      "os": "linux",
+      "arch": "x64",
+      "format": "AppImage",
+      "file": "BeeHive-x86_64.AppImage",
+      "url": "https://github.com/SaphoM/beehive/releases/download/v1.10.0/BeeHive-x86_64.AppImage",
+      "size": 158029805
+    },
+    {
+      "os": "linux",
+      "arch": "x64",
+      "format": "deb",
+      "file": "BeeHive-amd64.deb",
+      "url": "https://github.com/SaphoM/beehive/releases/download/v1.10.0/BeeHive-amd64.deb",
+      "size": 121276792
+    },
+    {
+      "os": "linux",
+      "arch": "x64",
+      "format": "rpm",
+      "file": "BeeHive-x86_64.rpm",
+      "url": "https://github.com/SaphoM/beehive/releases/download/v1.10.0/BeeHive-x86_64.rpm",
+      "size": 98926707
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "format": "AppImage",
+      "file": "BeeHive-arm64.AppImage",
+      "url": "https://github.com/SaphoM/beehive/releases/download/v1.10.0/BeeHive-arm64.AppImage",
+      "size": 159433287
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "format": "deb",
+      "file": "BeeHive-arm64.deb",
+      "url": "https://github.com/SaphoM/beehive/releases/download/v1.10.0/BeeHive-arm64.deb",
+      "size": 116463140
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "format": "rpm",
+      "file": "BeeHive-aarch64.rpm",
+      "url": "https://github.com/SaphoM/beehive/releases/download/v1.10.0/BeeHive-aarch64.rpm",
+      "size": 94299855
+    }
+  ]
+}

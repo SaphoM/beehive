@@ -668,13 +668,32 @@ app.on('open-url', (_event, url) => {
 // App lifecycle (only runs for the one allowed instance)
 // ---------------------------------------------------------------------------
 app.whenReady().then(async () => {
-  // Allow camera/mic/screen permission requests from the renderer to pass through
-  // to macOS TCC. Must be set before any window loads.
+  // Allow camera/mic/screen permission requests from the renderer to pass
+  // through to macOS TCC. Must be set before any window loads.
+  //
+  // Scoped to the three media permissions this app actually uses, and the
+  // answer mirrors TCC rather than hardcoding `true`. The blanket
+  // `callback(true)` this replaces meant the renderer was told "granted" for
+  // every permission type regardless of what macOS thought — including when
+  // the user had denied camera/mic, or when the signature change from a
+  // self-signed update had silently invalidated the old Screen Recording
+  // grant. getUserMedia then failed at the OS layer while the renderer
+  // believed it was allowed, so TrackToggle's mic/camera buttons reverted
+  // with no explanation — the "toggles stopped working" symptom. Reporting
+  // the real status lets handleDeviceError() surface its toast instead.
+  //
+  // 'media' covers camera + microphone; 'display-capture' covers the
+  // desktopCapturer / chromeMediaSource path the share flow uses.
+  // 'fullscreen' is the room's fullscreen button (requestFullscreen) and
+  // 'clipboard-sanitized-write' the copy-invite-link buttons
+  // (navigator.clipboard.writeText). Anything else is denied.
   const { session } = require('electron')
-  session.defaultSession.setPermissionRequestHandler((_wc, _perm, callback) => {
-    callback(true)
+  const ALLOWED_PERMISSIONS = new Set(['media', 'display-capture', 'fullscreen', 'clipboard-sanitized-write'])
+  const permissionAllowed = (perm) => ALLOWED_PERMISSIONS.has(perm)
+  session.defaultSession.setPermissionRequestHandler((_wc, perm, callback) => {
+    callback(permissionAllowed(perm))
   })
-  session.defaultSession.setPermissionCheckHandler(() => true)
+  session.defaultSession.setPermissionCheckHandler((_wc, perm) => permissionAllowed(perm))
 
   // Register updater IPC handlers before the window opens so the renderer
   // can call them as soon as the page loads.

@@ -3055,6 +3055,23 @@ function MeetingRoom({ roomId, displayName, onLeave, subtext, userId }: {
     return sources.length === 0 // granted but no sources = needs restart
   }, [])
 
+  // Shared handler for the five places that fetch desktop sources and can come
+  // back empty. Previously each one inlined its own copy of this block, and
+  // each one called restartApp() itself — which relaunched BeeHive out from
+  // under an in-progress meeting. A self-signed update invalidates the old
+  // Screen Recording grant, so this path became the NORMAL one after an
+  // upgrade rather than a rare edge case, and the auto-restart is what made
+  // sharing look like a dead button. Now it always tells the user why and
+  // sends them to System Settings; no restart is ever forced on them.
+  const handleEmptyDesktopSources = useCallback(async () => {
+    const needsRestart = await checkScreenPermissionNeedsRestart()
+    if (needsRestart) {
+      setDeviceErrorToast('Screen recording permission is granted but BeeHive needs to restart to pick it up. Quit (⌘Q) and reopen BeeHive, then try sharing again.')
+    } else {
+      await notifyScreenPermissionProblem()
+    }
+  }, [checkScreenPermissionNeedsRestart, notifyScreenPermissionProblem])
+
   const shareDesktopSource = useCallback(async (sourceId: string, isEntireScreen = false, windowTitle = '') => {
     // On macOS, if screen recording permission was just granted but app hasn't restarted,
     // getDesktopSources returns empty array even though status is 'granted'.
@@ -3062,13 +3079,7 @@ function MeetingRoom({ roomId, displayName, onLeave, subtext, userId }: {
     if (window.electronAPI) {
       const sourcesCheck = await window.electronAPI.getDesktopSources({ types: ['window', 'screen'], thumbnailSize: { width: 1, height: 1 } })
       if (sourcesCheck.length === 0) {
-        const needsRestart = await checkScreenPermissionNeedsRestart()
-        if (needsRestart && window.electronAPI.restartApp) {
-          setDeviceErrorToast('Screen recording permission is granted but BeeHive needs to restart to pick it up.')
-          setTimeout(() => window.electronAPI?.restartApp(), 1500)
-        } else {
-          await notifyScreenPermissionProblem()
-        }
+        await handleEmptyDesktopSources()
         return
       }
     }
@@ -3146,14 +3157,7 @@ function MeetingRoom({ roomId, displayName, onLeave, subtext, userId }: {
         thumbnailSize: { width: 320, height: 180 },
       })
       if (sources.length === 0) { 
-        // Check if permission is granted but app needs restart
-        const needsRestart = await checkScreenPermissionNeedsRestart()
-        if (needsRestart && window.electronAPI.restartApp) {
-          setDeviceErrorToast('Screen recording permission is granted but BeeHive needs to restart to pick it up.')
-          setTimeout(() => window.electronAPI?.restartApp(), 1500)
-        } else {
-          await notifyScreenPermissionProblem()
-        }
+        await handleEmptyDesktopSources()
         return 
       }
       // Primary display has the lowest numeric display_id on both macOS and Windows.
@@ -3194,7 +3198,7 @@ function MeetingRoom({ roomId, displayName, onLeave, subtext, userId }: {
         if (shouldHide) setRoomHidden(false)
       }
     }
-  }, [notifyScreenPermissionProblem, shareDesktopSource, clearBeforeShare, localParticipant])
+  }, [handleEmptyDesktopSources, shareDesktopSource, clearBeforeShare, localParticipant])
 
   // Resolves a detected presentation-app WINDOW source to the SCREEN source
   // it currently sits on, matched via display_id (already forwarded by
@@ -3230,13 +3234,7 @@ function MeetingRoom({ roomId, displayName, onLeave, subtext, userId }: {
     try {
       const sources = await window.electronAPI.getDesktopSources({ thumbnailSize: { width: 640, height: 400 } })
       if (sources.length === 0) {
-        const needsRestart = await checkScreenPermissionNeedsRestart()
-        if (needsRestart && window.electronAPI.restartApp) {
-          setDeviceErrorToast('Screen recording permission is granted but BeeHive needs to restart to pick it up.')
-          setTimeout(() => window.electronAPI?.restartApp(), 1500)
-        } else {
-          await notifyScreenPermissionProblem()
-        }
+        await handleEmptyDesktopSources()
         return
       }
       const keywords = ['keynote', 'powerpoint', 'impress', 'slides']
@@ -3252,7 +3250,7 @@ function MeetingRoom({ roomId, displayName, onLeave, subtext, userId }: {
     } finally {
       setDetectingWindow(false)
     }
-  }, [checkScreenPermissionNeedsRestart, notifyScreenPermissionProblem])
+  }, [handleEmptyDesktopSources])
 
   const confirmAndShare = useCallback(async () => {
     if (!pendingSource) return
@@ -4418,13 +4416,7 @@ function MeetingRoom({ roomId, displayName, onLeave, subtext, userId }: {
                       if (window.electronAPI) {
                         const sources = await window.electronAPI.getDesktopSources({ thumbnailSize: { width: 640, height: 400 } })
                         if (sources.length === 0) {
-                          const needsRestart = await checkScreenPermissionNeedsRestart()
-                          if (needsRestart && window.electronAPI.restartApp) {
-                            setDeviceErrorToast('Screen recording permission is granted but BeeHive needs to restart to pick it up.')
-                            setTimeout(() => window.electronAPI?.restartApp(), 1500)
-                          } else {
-                            await notifyScreenPermissionProblem()
-                          }
+                          await handleEmptyDesktopSources()
                           return
                         }
                         setDesktopSources(sources); setShowWindowPicker(true)
@@ -4933,13 +4925,7 @@ function MeetingRoom({ roomId, displayName, onLeave, subtext, userId }: {
           onRefresh={async () => {
             const sources = await window.electronAPI!.getDesktopSources({ thumbnailSize: { width: 640, height: 400 } })
             if (sources.length === 0) {
-              const needsRestart = await checkScreenPermissionNeedsRestart()
-              if (needsRestart && window.electronAPI.restartApp) {
-                setDeviceErrorToast('Screen recording permission is granted but BeeHive needs to restart to pick it up.')
-                setTimeout(() => window.electronAPI?.restartApp(), 1500)
-              } else {
-                await notifyScreenPermissionProblem()
-              }
+              await handleEmptyDesktopSources()
               return
             }
             setDesktopSources(sources)

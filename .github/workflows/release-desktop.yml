@@ -20,9 +20,9 @@
 # published on the same release, so the download panel's Linux option and the
 # /updates/latest-linux.yml feed always point at real, freshly-built files.
 #
-# Trigger manually from the Actions tab. The version is read from the
-# committed scripts/version-count.json (via scripts/appVersion.mjs), so bump
-# and push that first, exactly as the local release flow already does.
+# Trigger manually from the Actions tab. The version is read from
+# package.json's "version" (via scripts/appVersion.mjs, MAJOR.MINOR.PATCH),
+# so bump and push that first.
 
 name: Release Desktop Apps
 
@@ -277,7 +277,7 @@ jobs:
             echo "Removing leftover draft for $TAG from a previous failed run."
             gh release delete "$TAG" --yes --cleanup-tag
           elif gh release view "$TAG" >/dev/null 2>&1; then
-            echo "::error::Release $TAG is already published. Bump scripts/version-count.json and push before releasing again."
+            echo "::error::Release $TAG is already published. Bump the version in package.json and push before releasing again."
             exit 1
           fi
           gh release create "$TAG" \

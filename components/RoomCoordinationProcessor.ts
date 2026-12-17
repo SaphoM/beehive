@@ -100,7 +100,9 @@ export class RoomCoordinationProcessor implements TrackProcessor<Track.Kind.Audi
   restart = async (opts: AudioProcessorOptions) => {
     this.teardownGainGraph()
     await this.krisp?.restart(opts)
-    this.buildGainGraph(opts.audioContext)
+    // livekit-client <2.24 calls restart() (unmute, device switch, mic
+    // recovery) without audioContext — reuse the one init() was given.
+    this.buildGainGraph(opts.audioContext ?? this.audioContext!)
   }
 
   onPublish = async (room: Room) => {

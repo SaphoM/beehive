@@ -241,7 +241,9 @@ export class FallbackNoiseProcessor implements TrackProcessor<Track.Kind.Audio, 
   destroy = async () => { this.teardown() }
 
   private async build(opts: AudioProcessorOptions) {
-    const ctx = opts.audioContext
+    // livekit-client <2.24 calls restart() (unmute, device switch, mic
+    // recovery) without audioContext — reuse the one init() was given.
+    const ctx = opts.audioContext ?? this.ctx!
     this.ctx = ctx
     const src = ctx.createMediaStreamSource(new MediaStream([opts.track]))
     const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 90; hp.Q.value = 0.7

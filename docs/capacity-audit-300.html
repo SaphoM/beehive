@@ -69,6 +69,12 @@
   .bignum small { font-size: 22px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; margin-left: 6px; }
   .class { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; background: var(--blocked-soft); color: var(--blocked); }
   .class::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+  /* Conditional (amber) verdict — current state once the code blockers shipped. */
+  .verdict.cond { border-left-color: var(--degrade); }
+  .class.cond { background: var(--degrade-soft); color: var(--degrade); }
+  .verdict.cond .answer strong { color: var(--degrade); }
+  .baseline { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--ink-3); }
+  .baseline b { color: var(--ink-2); }
 
   pre.arch { font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 18px 20px; overflow-x: auto; margin: 0; color: var(--ink-2); }
   pre.arch b { color: var(--ink); font-weight: 600; }
@@ -138,17 +144,18 @@
 </header>
 
 <section>
-  <div class="verdict">
+  <div class="verdict cond">
     <div>
-      <span class="class">Red — contained</span>
-      <p class="answer" style="margin-top:14px">Not as-is. <strong>Conditional</strong> after four contained fixes — none of them in the media path.</p>
-      <p class="muted" style="margin-top:12px;font-size:15px">The LiveKit core is sound for 300 in audience mode. The blockers live in BeeHive's own presence and realtime layer, plus one waiting-room gap. This is two subsystems, not a rebuild.</p>
+      <span class="class cond">Amber — conditional</span>
+      <p class="answer" style="margin-top:14px">Yes for 300 in audience mode — <strong>conditional</strong> on confirming two plan tiers. Every code-side blocker has shipped.</p>
+      <p class="muted" style="margin-top:12px;font-size:15px">Nothing in the codebase now stands in the way. What remains is P0 #4: Supabase Realtime peak connections ≥ 300 and the LiveKit Cloud participant-hour quota. Neither can be settled by a code change.</p>
+      <p class="baseline">At the time of audit (<b>1.0.294</b>) this read <b>Red — contained</b>: four blockers, three of them in code. Those three shipped across 1.0.298–1.0.303 — see the status panel below.</p>
     </div>
     <div>
-      <span class="eyebrow">Practical maximum today</span>
-      <div class="bignum num" style="margin-top:8px">~50<small>comfortable</small></div>
-      <div class="bignum num" style="font-size:30px;margin-top:6px">~100<small>at the edge</small></div>
-      <p class="muted" style="margin-top:14px;font-size:14px">After P0 + P1: <b>300 in audience mode</b>, with ≤ 8 cameras and ≤ 20 unmuted at any moment.</p>
+      <span class="eyebrow">Practical maximum — build 1.0.303</span>
+      <div class="bignum num" style="margin-top:8px">300<small>audience mode</small></div>
+      <p class="muted" style="margin-top:12px;font-size:14px">With ≤ 8 cameras and ≤ 20 unmuted at any moment — the latter now enforced by a hard 20-microphone cap.</p>
+      <p class="baseline">Unconfirmed plan tiers cap this at <b>~200</b>, where Supabase Free stops accepting Realtime connections. At audit time the figure was <b>~50</b> comfortable, <b>~100</b> at the edge.</p>
     </div>
   </div>
 </section>
@@ -166,7 +173,8 @@
       <li><b>P1 participants panel</b> — windowed above 60 participants, tiles memoized; verified with a 301-person roster (v1.0.303).</li>
       <li><b>Ops Dashboard</b> — admin view of plan readiness, room and mic counts (v1.0.300).</li>
     </ul>
-    <p class="muted" style="font-size:15px"><b>Still open — P0 #4:</b> confirm Supabase plan (Realtime peak connections ≥ 300 → Pro or above) and the LiveKit Cloud quota, then set <code>SUPABASE_PLAN</code> and <code>LIVEKIT_CLOUD_PLAN</code> on Render so the Ops Dashboard reports green. Until then the verdict below stands as written: <em>300 in audience mode is realistic, conditional on the plan tiers.</em></p>
+    <p class="muted" style="font-size:15px"><b>Still open — P0 #4:</b> confirm Supabase plan (Realtime peak connections ≥ 300 → Pro or above) and the LiveKit Cloud quota, then set <code>SUPABASE_PLAN</code> and <code>LIVEKIT_CLOUD_PLAN</code> on Render so the Ops Dashboard reports green. Until that is done the verdict above stands as written: <em>300 in audience mode is realistic, conditional on the plan tiers.</em></p>
+    <p class="muted" style="font-size:15px">Everything from section 1 onwards is the <b>original audit as written against 1.0.294</b>, left unchanged as the point-in-time record. Its tables describe the code as it stood then — read them against this panel, not as current state.</p>
   </div>
 </section>
 
